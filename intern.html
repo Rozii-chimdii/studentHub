@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub - Internships</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Internship Section -->
+    <section class="internship-page">
+
+        <!-- Heading Banner -->
+        <div class="internship-banner">
+            <div class="banner-text">
+                <h1>Internships</h1>
+                <p>
+                    Discover organisations that offer internship opportunities in your course of study.
+                </p>
+            </div>
+
+            <div class="banner-icon">
+                <span>💼</span>
+                <span>🎓</span>
+            </div>
+        </div>
+
+        <!-- Course Search -->
+        <div class="course-search">
+            <label for="courseInput">Enter Your Course of Study</label>
+            <div class="search-controls">
+                <input type="text" id="courseInput" list="courseList" placeholder="type or select your course...">
+                <datalist id="courseList">
+                    <option value="Data Science"></option>
+                    <option value="Computer Science"></option>
+                    <option value="Computer Engineering"></option>
+                    <option value="Software Engineering"></option>
+                    <option value="Information Technology"></option>
+                    <option value="Cybersecurity"></option>
+                    <option value="Electrical Engineering"></option>
+                    </datalist>
+
+                <button type="button" id="searchBtn">Search</button>
+            </div>
+        </div>
+
+        <!-- Organisation Results -->
+        <div class="organisation-section">
+
+            <div class="results-heading">
+                <h2>Available Organisations</h2>
+                <p>Opportunities related to your course</p>
+            </div>
+
+            <p id="no-results" style="display: none;">
+                No organisation found for this course.</p>
+
+            <div class="organisation-grid">
+                <!-- Organisation 1 -->
+                <div class="organisation-card" data-courses="data science, computer science, computer engineering, information technology, electical engineering">
+                    <div class="organisation-logo">
+                        <h2>NNPC</h2>
+                    </div>
+
+                    <div class="organisation-details">
+                        <h3>NNPC Limited</h3>
+
+                        <p>
+                            <span>📍</span> Lagos, Nigeria
+                        </p>
+
+                        <p>
+                            <span>🏢</span> NNPC Towers, Central Business District, Abuja.
+                        </p>
+
+                        <span class="programme-tag">
+                            SIWES / Internship Programme
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Organisation 2 -->
+                <div class="organisation-card" data-courses="data science, computer science, computer engineering, information technology, electical engineering">
+                    <div class="organisation-logo shell-logo">
+                        <h2>AE</h2>
+                    </div>
+
+                    <div class="organisation-details">
+                        <h3>AE Nigeria</h3>
+
+                        <p>
+                            <span>📍</span> Enugu, Nigeria
+                        </p>
+
+                        <p>
+                            <span>🏢</span> Algorithmic Explorers, UNN, Enugu State.
+                        </p>
+
+                        <span class="programme-tag">
+                            Industrial Training
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Organisation 3 -->
+                <div class="organisation-card" data-courses="data science, computer science, computer engineering, information technology, electical engineering">
+                    <div class="organisation-logo kpmg-logo">
+                        <h2>KPMG</h2>
+                    </div>
+
+                    <div class="organisation-details">
+                        <h3>KPMG Nigeria</h3>
+
+                        <p>
+                            <span>📍</span> Lagos, Nigeria
+                        </p>
+
+                        <p>
+                            <span>🏢</span> KPMG House, 1 Nnamdi Azikiwe Street, Victoria Island, Lagos.
+                        </p>
+
+                        <span class="programme-tag">
+                            Undergraduate Internship
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Organisation 4 -->
+                <div class="organisation-card" data-courses="data science, computer science, computer engineering, information technology, electical engineering">
+                    <div class="organisation-logo deloitte-logo">
+                        <h2>Deloitte.</h2>
+                    </div>
+
+                    <div class="organisation-details">
+                        <h3>Deloitte Nigeria</h3>
+
+                        <p>
+                            <span>📍</span> Lagos, Nigeria
+                        </p>
+
+                        <p>
+                            <span>🏢</span> Deloitte & Touche House, Victoria Island, Lagos.
+                        </p>
+
+                        <span class="programme-tag">
+                            Early Career Programme
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        // Get the course selection element
+        const courseSelect = document.getElementById("course");
+
+        // Get all organisation cards
+        const organisationCards = document.querySelectorAll(".organisation-card");
+        // Get the search input and button
+        const courseInput = document.getElementById("courseInput");
+        const searchBtn = document.getElementById("searchBtn");
+
+
+        // Get the no-results message
+        const noResults = document.getElementById("no-results");
+
+        // Search function
+        function filterOrganisations() {
+
+            // Get the course entered by the student
+            const selectedCourse = courseInput.value.trim().toLowerCase();
+
+            // Check if the search box is empty
+            if (selectedCourse === "") {
+                alert("Please enter or select your course of study.");
+                return;
+            }
+
+            let matchingOrganisations = 0;
+
+            // Check every organisation
+            organisationCards.forEach(card => {
+
+                // Get the courses supported by the organisation
+                const availableCourses = card.dataset.courses
+                    .split(",")
+                    .map(course => course.trim().toLowerCase());
+
+                // Check whether the entered course matches
+                if (availableCourses.includes(selectedCourse)) {
+
+                    card.style.display = "flex";
+                    matchingOrganisations++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            // Display message if no organisation matches
+            if (matchingOrganisations === 0) {
+                noResults.style.display = "block";
+            } else {
+                noResults.style.display = "none";
+            }
+        }
+
+        // Search when the button is clicked
+        searchBtn.addEventListener("click", filterOrganisations);
+
+        // Also allow the Enter key to perform a search
+        courseInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                filterOrganisations();
+            }
+
+        });
+    </script>
+</body>
+
+</html>

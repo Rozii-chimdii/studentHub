@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarships</title>
+    <script src="./node_modules/lucide/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="side-bar">
+            <div class="ead">
+                <div class="logos"><img src="images/logo.png" alt=" "><span>StudentHub</span> </div>
+
+                <div class="profile">
+                    <div class="avatar" id="avatar">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <label class="upload-btn" for="upload-photo">
+            <i data-lucide="camera"></i>
+        </label>
+                    <input type="file" id="upload-photo" accept="images/*" hidden>
+                </div>
+            </div>
+            <nav-links>
+                <a href="#">
+                    <i data-lucide="house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#">
+                    <i data-lucide="medal"></i>
+                    <span>Scholarships</span>
+                </a>
+
+                <a href="#">
+                    <i data-lucide="briefcase"></i>
+                    <span>Internships</span>
+                </a>
+                <a href="#">
+                    <i data-lucide="briefcase-business"></i>
+                    <span>Jobs</span>
+                </a>
+                <a href="#">
+                    <i data-lucide="notebook"></i>
+                    <span>Applications</span>
+                </a>
+                <a href="#">
+                    <i data-lucide="user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav-links>
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <h2>Scholarships</h2>
+                    <p>Find the right scholarship for your dreams.</p>
+                </div>
+
+                <div class="header-icons">
+                    <span>⌃</span>
+                    <span>♟<i class="notification-dot"></i></span>
+                    <img class="header-avatar" src="https://i.pravatar.cc/100?img=12" alt="User">
+                </div>
+
+            </header>
+
+
+            <!-- SEARCH -->
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" placeholder="Search scholarships...">
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="filters">
+
+                <select>
+                <option>All Categories</option>
+                <option>Academic</option>
+                <option>Technology</option>
+                <option>Research</option>
+            </select>
+
+                <select>
+                <option>All Levels</option>
+                <option>Undergraduate</option>
+                <option>Masters</option>
+                <option>PhD</option>
+            </select>
+
+                <select>
+                <option>Deadline</option>
+                <option>Newest</option>
+                <option>Closing Soon</option>
+            </select>
+
+            </div>
+
+
+            <!-- SCHOLARSHIP 1 -->
+            <div class="scholarship-card">
+
+                <div class="scholarship-logo oxford">OU</div>
+
+                <div class="scholarship-info">
+                    <h3>Fullah Leaders Scholarship</h3>
+                    <p class="university">University of Oxford</p>
+                    <p class="amount">$10,000 – $60,000</p>
+                    <p class="deadline">◷ Deadline: Dec 15, 2024</p>
+                </div>
+
+                <div class="card-actions">
+                    <button class="apply-btn">Apply Now</button>
+                    <button class="save-btn">♡ Save</button>
+                </div>
+
+            </div>
+
+
+            <!-- SCHOLARSHIP 2 -->
+            <div class="scholarship-card">
+
+                <div class="scholarship-logo stem">W</div>
+
+                <div class="scholarship-info">
+                    <h3>Women in STEM Scholarship</h3>
+                    <p class="university">Merrifield</p>
+                    <p class="amount">$5,000 – $15,000</p>
+                    <p class="deadline">◷ Deadline: Jan 10, 2025</p>
+                </div>
+
+                <div class="card-actions">
+                    <button class="apply-btn">Apply Now</button>
+                    <button class="save-btn">♡ Save</button>
+                </div>
+
+            </div>
+
+
+            <!-- SCHOLARSHIP 3 -->
+            <div class="scholarship-card">
+
+                <div class="scholarship-logo coca">Coca</div>
+
+                <div class="scholarship-info">
+                    <h3>Community Impact Scholarship</h3>
+                    <p class="university">Coca Cola Foundation</p>
+                    <p class="amount">$3,000 – $15,000</p>
+                    <p class="deadline">◷ Deadline: Feb 1, 2025</p>
+                </div>
+
+                <div class="card-actions">
+                    <button class="apply-btn">Apply Now</button>
+                    <button class="save-btn">♡ Save</button>
+                </div>
+
+            </div>
+
+
+            <!-- SCHOLARSHIP 4 -->
+            <div class="scholarship-card">
+
+                <div class="scholarship-logo melbourne">M</div>
+
+                <div class="scholarship-info">
+                    <h3>International Student Scholarship</h3>
+                    <p class="university">University of Melbourne</p>
+                    <p class="amount">$10,000 – $40,000</p>
+                    <p class="deadline">◷ Deadline: Mar 1, 2025</p>
+                </div>
+
+                <div class="card-actions">
+                    <button class="apply-btn">Apply Now</button>
+                    <button class="save-btn">♡ Save</button>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+
+
+
+    <script>
+        lucide.createIcons();
+
+        document.getElementById('upload-photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.creteObjectURL(file);
+                document.getElementById('avatar').innerHTML = '<img src="${url}">';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

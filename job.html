@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOBs</title>
+    <script src="./node_modules/lucide/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="job-section">
+
+        <div class="job-heading">
+            <h1>Explore Job Opportunities</h1>
+            <p>
+                Discover job opportunities that match your qualifications, skills and career interests.
+            </p>
+        </div>
+
+        <!-- Job search area -->
+        <div class="job-search">
+
+            <input type="text" id="jobSearch" placeholder="Enter job title, course or qualification">
+
+            <input type="text" id="jobLocation" placeholder="Enter location">
+
+            <button id="jobSearchBtn">Search Jobs</button>
+
+        </div>
+
+        <!-- Job categories -->
+        <div class="job-categories">
+            <button class="category-btn" data-category="all">All Jobs</button>
+            <button class="category-btn" data-category="Full-time">Full-time</button>
+            <button class="category-btn" data-category="Part-time">Part-time</button>
+            <button class="category-btn" data-category="Graduate Trainee">Graduate Trainee</button>
+            <button class="category-btn" data-category="Remote">Remote</button>
+        </div>
+
+        <h2 class="job-subheading">Available Opportunities</h2>
+
+        <!-- No results message -->
+        <p id="jobNoResults" style="display:none;">
+            No jobs found matching your search.
+        </p>
+
+        <!-- Job listings -->
+        <div class="job-grid">
+
+            <div class="job-card" data-title="Software Developer" data-course="computing computer science software engineering information technology" data-location="Lagos" data-category="Full-time">
+
+                <span class="job-type">Full-time</span>
+                <h3>Software Developer</h3>
+                <h4>Technology Company</h4>
+                <p><b>Location:</b> Lagos, Nigeria</p>
+                <p><b>Qualification:</b> B.Sc. in Computing, Computer Science or related field.</p>
+                <p><b>Experience:</b> Entry Level</p>
+                <button class="view-job">View Details</button>
+            </div>
+
+            <div class="job-card" data-title="Graduate Trainee" data-course="accounting finance business administration economics" data-location="Abuja" data-category="Graduate Trainee">
+
+                <span class="job-type">Graduate Trainee</span>
+                <h3>Graduate Trainee</h3>
+                <h4>Business Organisation</h4>
+                <p><b>Location:</b> Abuja, Nigeria</p>
+                <p><b>Qualification:</b> B.Sc. in Accounting, Finance or related field.</p>
+                <p><b>Experience:</b> Fresh Graduate</p>
+                <button class="view-job">View Details</button>
+            </div>
+
+            <div class="job-card" data-title="Data Analyst" data-course="statistics mathematics computer science data science computing" data-location="Lagos" data-category="Remote">
+
+                <span class="job-type">Remote</span>
+                <h3>Data Analyst</h3>
+                <h4>Data Solutions Company</h4>
+                <p><b>Location:</b> Lagos, Nigeria</p>
+                <p><b>Qualification:</b> B.Sc. in Statistics, Mathematics, Computing or related field.</p>
+                <p><b>Experience:</b> Entry Level</p>
+                <button class="view-job">View Details</button>
+            </div>
+
+            <div class="job-card" data-title="Marketing Assistant" data-course="marketing mass communication business administration" data-location="Enugu" data-category="Part-time">
+
+                <span class="job-type">Part-time</span>
+                <h3>Marketing Assistant</h3>
+                <h4>Marketing Agency</h4>
+                <p><b>Location:</b> Enugu, Nigeria</p>
+                <p><b>Qualification:</b> B.Sc. in Marketing, Mass Communication or related field.</p>
+                <p><b>Experience:</b> Entry Level</p>
+                <button class="view-job">View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const jobSearch = document.getElementById("jobSearch");
+        const jobLocation = document.getElementById("jobLocation");
+        const jobSearchBtn = document.getElementById("jobSearchBtn");
+
+        const jobCards = document.querySelectorAll(".job-card");
+        const categoryButtons = document.querySelectorAll(".category-btn");
+        const jobNoResults = document.getElementById("jobNoResults");
+
+        // Store the currently selected category
+        let selectedCategory = "all";
+
+        // Function to search and filter jobs
+        function searchJobs() {
+
+            const searchValue = jobSearch.value.toLowerCase().trim();
+            const locationValue = jobLocation.value.toLowerCase().trim();
+
+            let foundJobs = 0;
+
+            jobCards.forEach(card => {
+
+                const title = card.dataset.title.toLowerCase();
+                const courses = card.dataset.course.toLowerCase();
+                const location = card.dataset.location.toLowerCase();
+                const category = card.dataset.category;
+
+                // Check whether the search matches the job title or course
+                const matchesSearch =
+                    title.includes(searchValue) ||
+                    courses.includes(searchValue);
+
+                // Check the location
+                const matchesLocation =
+                    location.includes(locationValue);
+
+                // Check the selected job category
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                // Display matching job cards
+                if (matchesSearch && matchesLocation && matchesCategory) {
+                    card.style.display = "block";
+                    foundJobs++;
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            // Display message when no jobs match
+            jobNoResults.style.display =
+                foundJobs === 0 ? "block" : "none";
+        }
+
+        // Search button
+        jobSearchBtn.addEventListener("click", searchJobs);
+
+        // Allow users to press Enter to search
+        jobSearch.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                searchJobs();
+            }
+        });
+
+        jobLocation.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                searchJobs();
+            }
+        });
+
+        // Category filter buttons
+        categoryButtons.forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                selectedCategory = this.dataset.category;
+
+                searchJobs();
+
+            });
+
+        });
+    </script>
+</body>
+
+</html>
