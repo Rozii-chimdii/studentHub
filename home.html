@@ -216,7 +216,28 @@
         lucide.createIcons();
     </script>
     <script src="server.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseUrl = 'https://mxkygigwwvxbyifkdept.supabase.co/rest/v1/'
+const supabaseKey = 'sb_publishable_lP_YhlaXGFDjOl37PxPPnw_LhmNSAsN'
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey)
 
+async function checkUser() {
+  const { data: { session } } = await supabase.auth.getSession()
+  
+  if (!session) {
+    window.location.href = 'index.html'
+  } else {
+    console.log('Welcome', session.user.email)
+    document.getElementById('userEmail').innerText = session.user.email
+  }
+}
+checkUser()
+
+async function logout() {
+  await supabase.auth.signOut()
+  window.location.href = 'index.html'
+}
+</script>
 </body>
-
 </html>
