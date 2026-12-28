@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <section class="sign-in">
+        <div class="logo">
+            <img src="images/logo.png" alt=" "><span>StudentHub</span>
+            <h2>Create Your Account</h2>
+            <p>Join StudentHub and unlock new opportunities.</p>
+        </div>
+
+        <form class="sign" onsubmit="handleSignin(event)">
+            <div class="form-group">
+                <label for="Name"></label>
+                <input type="text" id="Name" placeholder="Full Name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="Email-address" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group ">
+                <label>Password</label>
+                <input type="password" id="Password" placeholder="Create a password" required>
+            </div>
+
+            <div class="form-options">
+                <label><input type="checkbox">Remember me</label>
+                <a href="#" onclick="showPage('Log in')">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+
+        <div class="footer">
+            <p>Alreay have an account?
+                <a href="#" onclick="showPage('signup')">Log in</a>
+            </p>
+        </div>
+    </section>
+    <script src="server.js"></script>
+
+</body>
+
+</html>
